@@ -45,3 +45,13 @@ if updates.is_file():
         assert hashlib.sha256(data).hexdigest() == patch['sha256']
         target.write_bytes(data)
     print(f"Verified and applied {len(patches)} runtime updates")
+
+# User-supplied final song, kept byte-for-byte without re-encoding.
+import base64
+song_parts = ['audio-fin-000.txt', 'audio-fin-001.txt', 'audio-fin-002.txt', 'audio-fin-003.txt', 'audio-fin-004.txt', 'audio-fin-005.txt', 'audio-fin-006.txt', 'audio-fin-007.txt', 'audio-fin-008.txt', 'audio-fin-009.txt', 'audio-fin-010.txt']
+final_audio = base64.b64decode(''.join((root / name).read_text().strip() for name in song_parts), validate=True)
+assert hashlib.sha256(final_audio).hexdigest() == '8a001ca613ef6aa2d5ee0325db4b4247f3dc1e85312943425108798101799715'
+final_target = destination / 'song_fin_v49/audio/lost-memory-fin.mp3'
+final_target.parent.mkdir(parents=True, exist_ok=True)
+final_target.write_bytes(final_audio)
+print('Verified and copied final LOST MEMORY audio')
