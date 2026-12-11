@@ -32,3 +32,16 @@ with tarfile.open(archive, 'r:gz') as source:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
 print(f"Verified and restored {len(members)} player files")
+
+# Small runtime updates avoid re-uploading unchanged video bundles.
+updates = root / 'runtime-overrides.json'
+if updates.is_file():
+    patches = json.loads(updates.read_text())
+    for name, patch in patches.items():
+        assert name in manifest['files'] and Path(name).suffix in {'.js', '.css', '.html'}
+        target = destination / name
+        assert hashlib.sha256(target.read_bytes()).hexdigest() == patch['base_sha256']
+        data = patch['text'].encode('utf-8')
+        assert hashlib.sha256(data).hexdigest() == patch['sha256']
+        target.write_bytes(data)
+    print(f"Verified and applied {len(patches)} runtime updates")
