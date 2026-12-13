@@ -1,0 +1,10 @@
+{
+  "charm_v52/images/yui-knit-charm.jpg": {
+    "bytes": 2761495,
+    "sha256": "0bb27e16037b28fc8a6acd9f0ad1539d7846ede3f1b02e46ccd9a54b83c50653"
+  },
+  "charm_v52/charm.css": {
+    "bytes": 199,
+    "sha256": "4141cb1843f390b95994d29e492b74c402b96323184a932ae1a7b570468f5f05"
+  }
+}

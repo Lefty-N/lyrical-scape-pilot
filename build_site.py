@@ -55,3 +55,22 @@ final_target = destination / 'song_fin_v49/audio/lost-memory-fin.mp3'
 final_target.parent.mkdir(parents=True, exist_ok=True)
 final_target.write_bytes(final_audio)
 print('Verified and copied final LOST MEMORY audio')
+
+# Reviewed runtime assets added after the original bundle (no production internals).
+extra_manifest = root / 'runtime-assets.json'
+if extra_manifest.is_file():
+    assets = json.loads(extra_manifest.read_text())
+    for name, expected in assets.items():
+        relative = Path(name)
+        assert not relative.is_absolute() and '..' not in relative.parts
+        assert relative.as_posix() == name and relative.suffix in {'.jpg', '.jpeg', '.png', '.webp', '.css'}
+        source = root / 'runtime-assets' / relative
+        target = destination / relative
+        assert source.resolve().is_relative_to((root / 'runtime-assets').resolve())
+        assert target.resolve().is_relative_to(destination.resolve()) and not target.exists()
+        data = source.read_bytes()
+        assert len(data) == expected['bytes'] and len(data) <= 5 * 1024 * 1024
+        assert hashlib.sha256(data).hexdigest() == expected['sha256'], name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    print(f'Verified and copied {len(assets)} reviewed runtime assets')
