@@ -29,9 +29,11 @@ with tarfile.open(archive, 'r:gz') as source:
         assert target.resolve().is_relative_to(destination.resolve())
         data = source.extractfile(member).read()
         assert hashlib.sha256(data).hexdigest() == manifest['files'][member.name]
+        if member.name == 'web_pilot_v46/video/intro-web-v46.mp4':
+            continue
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
-print(f"Verified and restored {len(members)} player files")
+print(f"Verified base bundle of {len(members)} player files")
 
 # Small runtime updates avoid re-uploading unchanged video bundles.
 updates = root / 'runtime-overrides.json'
@@ -74,3 +76,15 @@ if extra_manifest.is_file():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
     print(f'Verified and copied {len(assets)} reviewed runtime assets')
+
+# Reassemble the reviewed introduction. Keep the unchanged ending from the base bundle.
+intro = destination / 'phone_v56/intro-v56.mp4'
+intro.parent.mkdir(exist_ok=True)
+intro_digest = hashlib.sha256()
+with intro.open('wb') as output:
+    for n in range(9):
+        data = (root / f'phone-v56/intro.part{n:03d}').read_bytes()
+        intro_digest.update(data)
+        output.write(data)
+assert intro_digest.hexdigest() == '4a37d5b2117d3a57655070cf2f15d1cba187019cf6284430c45d6b9fc0494a2a'
+print('Verified intro v56')
