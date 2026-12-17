@@ -29,7 +29,7 @@ with tarfile.open(archive, 'r:gz') as source:
         assert target.resolve().is_relative_to(destination.resolve())
         data = source.extractfile(member).read()
         assert hashlib.sha256(data).hexdigest() == manifest['files'][member.name]
-        if member.name in ('web_pilot_v46/video/intro-web-v46.mp4', 'web_pilot_v46/video/ending-web-v46.mp4', 'gradient_v44/video/teaser-mobile-v44.mp4'):
+        if member.name in ('CREDITS.txt','father_voice_v21/audio/apple-v21.wav','father_voice_v21/audio/soup-v21.wav','father_acting_v25/audio/night-v25.wav','web_pilot_v46/video/intro-web-v46.mp4', 'web_pilot_v46/video/ending-web-v46.mp4', 'gradient_v44/video/teaser-mobile-v44.mp4'):
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
@@ -91,3 +91,10 @@ for key,record in movies.items():
         assert stream.tell() == record['bytes']
     assert digest.hexdigest() == record['sha256']
     print('Verified',key)
+
+for name, expected in {'CREDITS.txt': '16d1a00b884da58ab5e105b1a3af86caf00e91d4061f163ee44d1887c1672cfb', 'memo_v65/audio/soup.wav': 'd8d6454c1b3610e56379db6705524b4b9c4b77776cb13fbb425af44e424fe706', 'memo_v65/audio/night.wav': 'c23ed34bd5921142a070b30d5d931e7a2101282c20895f6b9b252d344e838020', 'memo_v65/audio/apple.wav': '6496d3f8477ad669cc5202e2537e74eef9b5134f8bd92b3b9ce2c74cf500e7e2'}.items():
+    data = (root / name).read_bytes()
+    assert hashlib.sha256(data).hexdigest() == expected
+    target = destination / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
