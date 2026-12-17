@@ -29,7 +29,7 @@ with tarfile.open(archive, 'r:gz') as source:
         assert target.resolve().is_relative_to(destination.resolve())
         data = source.extractfile(member).read()
         assert hashlib.sha256(data).hexdigest() == manifest['files'][member.name]
-        if member.name == 'web_pilot_v46/video/intro-web-v46.mp4':
+        if member.name in ('web_pilot_v46/video/intro-web-v46.mp4', 'web_pilot_v46/video/ending-web-v46.mp4', 'gradient_v44/video/teaser-mobile-v44.mp4'):
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
@@ -77,14 +77,17 @@ if extra_manifest.is_file():
         target.write_bytes(data)
     print(f'Verified and copied {len(assets)} reviewed runtime assets')
 
-# Reassemble the reviewed introduction. Keep the unchanged ending from the base bundle.
-intro = destination / 'phone_v56/intro-v56.mp4'
-intro.parent.mkdir(exist_ok=True)
-intro_digest = hashlib.sha256()
-with intro.open('wb') as output:
-    for n in range(9):
-        data = (root / f'phone-v56/intro.part{n:03d}').read_bytes()
-        intro_digest.update(data)
-        output.write(data)
-assert intro_digest.hexdigest() == '4a37d5b2117d3a57655070cf2f15d1cba187019cf6284430c45d6b9fc0494a2a'
-print('Verified intro v56')
+
+movies = {'teaser': {'sha256': '645c58255c902c2a092703189d540a5ec47f402d02ef77d6070c0e3e6edc5163', 'count': 3, 'bytes': 19157517}, 'intro': {'sha256': 'f4357ef58468b3bbf1fb4b79879ad530f55602a577bb3cb456c759b05eb152c3', 'count': 13, 'bytes': 105178195}, 'ending': {'sha256': '82df3a2ea1f7680d9d0d764dea5e06f53d096b0d2659a87f0e0de5b392c712a4', 'count': 12, 'bytes': 96125108}}
+outdir = destination / 'cinema_v63/video'
+outdir.mkdir(exist_ok=True, parents=True)
+for key,record in movies.items():
+    digest = hashlib.sha256()
+    with (outdir / (key+'.mp4')).open('wb') as stream:
+        for i in range(record['count']):
+            chunk = (root / f'cinema-v63/{key}.part{i:03d}').read_bytes()
+            digest.update(chunk)
+            stream.write(chunk)
+        assert stream.tell() == record['bytes']
+    assert digest.hexdigest() == record['sha256']
+    print('Verified',key)
