@@ -78,7 +78,7 @@ if extra_manifest.is_file():
     print(f'Verified and copied {len(assets)} reviewed runtime assets')
 
 
-movies = {'teaser': {'sha256': '645c58255c902c2a092703189d540a5ec47f402d02ef77d6070c0e3e6edc5163', 'count': 3, 'bytes': 19157517}, 'intro': {'sha256': '23ce55d7d6d292f548ebe286b4dfc95d47b04180b06f04a0ce8bc5a9b33bea8a', 'count': 27, 'bytes': 315432648}, 'ending': {'sha256': 'b988d7a4d1da7d7b0c8acee916b1c4279bb999234e482be7cbd70b7720c352e1', 'count': 13, 'bytes': 149815223}}
+movies = {'teaser': {'sha256': '645c58255c902c2a092703189d540a5ec47f402d02ef77d6070c0e3e6edc5163', 'count': 3, 'bytes': 19157517}, 'intro': {'sha256': 'a04a4848e1f33737cbf30eaeda990beb43042506581010115153e5d6f49c3852', 'count': 27, 'bytes': 315483248}, 'ending': {'sha256': 'b988d7a4d1da7d7b0c8acee916b1c4279bb999234e482be7cbd70b7720c352e1', 'count': 13, 'bytes': 149815223}}
 outdir = destination / 'cinema_v63/video'
 outdir.mkdir(exist_ok=True, parents=True)
 for key,record in movies.items():
