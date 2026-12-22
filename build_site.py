@@ -78,7 +78,7 @@ if extra_manifest.is_file():
     print(f'Verified and copied {len(assets)} reviewed runtime assets')
 
 
-movies = {'teaser': {'sha256': '645c58255c902c2a092703189d540a5ec47f402d02ef77d6070c0e3e6edc5163', 'count': 3, 'bytes': 19157517}, 'intro': {'sha256': '18926d0aa254c89c3780f45cf6e81aff0eb63f4a6736dcf94ba663469373e91a', 'count': 9, 'bytes': 102731186}, 'ending': {'sha256': '572a38a97dc203d06b93775ea6e3796e483b484c118db2e9a8899e393201ea14', 'count': 9, 'bytes': 98394452}, 'mv': {'sha256': 'f90bc351b1cee78b3cbe2c53ef06194cd06095a8be872615fe69b502a0287621', 'count': 6, 'bytes': 69036210}}
+movies = {'teaser': {'sha256': '645c58255c902c2a092703189d540a5ec47f402d02ef77d6070c0e3e6edc5163', 'count': 3, 'bytes': 19157517}, 'intro': {'sha256': '18926d0aa254c89c3780f45cf6e81aff0eb63f4a6736dcf94ba663469373e91a', 'count': 9, 'bytes': 102731186}, 'ending': {'sha256': '572a38a97dc203d06b93775ea6e3796e483b484c118db2e9a8899e393201ea14', 'count': 9, 'bytes': 98394452}, 'mv': {'sha256': '6e8d1438212ac7c415d79c6403f7d56a2722e0899a805d62796276b2eeca7279', 'count': 6, 'bytes': 69040928}}
 outdir = destination / 'cinema_v63/video'
 outdir.mkdir(exist_ok=True, parents=True)
 for key,record in movies.items():
